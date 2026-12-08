@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kodetum · Desarrollo web a medida | Iván Ballesteros</title>
+<meta name="description" content="Kodetum: webs rápidas, modernas y a medida para negocios locales. Diseño mobile-first, código limpio y trato directo con Iván Ballesteros.">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090B'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' fill='none' stroke='%2300E5FF' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#0B1220;--bg2:#14203a;--tx:#fff;--mu:#B3BDCC;--c1:#00E5FF;--c2:#0099CC;--bd:rgba(140,190,255,.16);--glow:rgba(0,229,255,.35);--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:linear-gradient(180deg,#0B1220,#101c34 50%,#0B1220);color:var(--tx);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+.wide{width:min(1320px,94%)}
+:focus-visible{outline:2px solid var(--c1);outline-offset:3px;border-radius:6px}
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.85rem 1.5rem;border-radius:999px;font:700 .95rem/1 inherit;font-family:inherit;border:1px solid transparent;cursor:pointer;transition:box-shadow .3s,transform .3s,border-color .3s,background .3s,color .3s}
+.btn-p{background:linear-gradient(135deg,var(--c1),var(--c2));color:#03141a}
+.btn-p:hover{box-shadow:0 0 28px var(--glow),0 0 60px rgba(0,229,255,.18);transform:translateY(-2px)}
+.btn-s{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.2);color:var(--tx)}
+.btn-s:hover{border-color:var(--c1);color:var(--c1);box-shadow:0 0 22px rgba(0,229,255,.2);transform:translateY(-2px)}
+.sm{padding:.65rem 1.15rem;font-size:.88rem}
+/* Navbar */
+#nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(11,18,32,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);transition:background .3s}
+#nav.sc{background:rgba(11,18,32,.88)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:700 1.2rem var(--mono);letter-spacing:-.02em}.logo b{color:var(--c1);font-weight:700}
+.links{display:flex;align-items:center;gap:2rem}
+.links a:not(.btn){color:var(--mu);font-size:.95rem;font-weight:500;transition:color .25s}
+.links a:not(.btn):hover{color:var(--c1)}
+#burger{display:none;background:none;border:1px solid var(--bd);border-radius:10px;width:42px;height:42px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+#burger span{width:18px;height:2px;background:#fff;border-radius:2px;transition:transform .3s,opacity .3s}
+#nav.open #burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#nav.open #burger span:nth-child(2){opacity:0}
+#nav.open #burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* Hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:110px 0 70px;overflow:hidden;background:linear-gradient(160deg,#0B1220 0%,#14284a 100%)}
+.hero-img{position:absolute;inset:0;background:url('images/fondoWeb.jpg') center/cover no-repeat;opacity:.75;filter:saturate(1.15) brightness(1.1)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 85% 20%,rgba(0,229,255,.16),transparent),radial-gradient(ellipse at 50% 45%,rgba(11,18,32,.1),rgba(11,18,32,.5) 85%),linear-gradient(180deg,rgba(11,18,32,.3) 0%,transparent 35%,transparent 70%,#0B1220 100%);pointer-events:none}
+.glass{position:relative;z-index:2;max-width:860px;margin-inline:auto;text-align:center;padding:clamp(1.8rem,5vw,3.6rem);border-radius:26px;background:rgba(16,28,52,.58);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(0,229,255,.38);box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 70px rgba(0,229,255,.08),inset 0 1px 0 rgba(255,255,255,.06)}
+.tag{display:inline-block;font:700 .72rem var(--mono);letter-spacing:.12em;color:var(--c1);border:1px solid rgba(0,229,255,.3);background:rgba(0,229,255,.06);padding:.45rem .9rem;border-radius:999px}
+h1{font-size:clamp(2rem,5.2vw,3.5rem);line-height:1.12;font-weight:800;letter-spacing:-.03em;margin:1.4rem 0 1.2rem}
+h1 em{font-style:normal;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass p{color:var(--mu);font-size:clamp(1rem,2vw,1.12rem);max-width:680px;margin:0 auto 2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center}
+/* Secciones */
+section.s{padding:100px 0}
+.alt{background:radial-gradient(ellipse 60% 50% at 80% 10%,rgba(0,153,204,.18),transparent 70%),linear-gradient(180deg,#13203a,#0D1628)}
+#proyectos{background:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(0,229,255,.13),transparent 70%)}
+#contacto{background:radial-gradient(ellipse 70% 60% at 50% 100%,rgba(70,110,255,.2),transparent 70%)}
+.head{text-align:center;max-width:640px;margin:0 auto 3.2rem}
+h2{font-size:clamp(1.7rem,3.8vw,2.5rem);line-height:1.2;font-weight:800;letter-spacing:-.025em}
+.head p{color:var(--mu);margin-top:.8rem}
+h3{font-size:1.1rem;font-weight:700;line-height:1.3}
+/* Proyectos */
+.grid2{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{display:flex;flex-direction:column;gap:.9rem;padding:1rem;border-radius:16px;background:linear-gradient(145deg,#1b2c4b,#111d34);border:1px solid var(--bd)}
+.card:hover{border-color:rgba(0,229,255,.55);box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 34px rgba(0,229,255,.14)}
+.top{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
+.top h3{font-size:1.05rem}
+.sec{font:500 .72rem var(--mono);color:var(--c1);background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.22);padding:.3rem .7rem;border-radius:999px}
+.shot{aspect-ratio:16/10;overflow:hidden;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0f1a2e}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .shot img{transform:scale(1.03)}
+.card .btn{width:100%;padding:.7rem 1rem;font-size:.88rem}
+/* Reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease,border-color .3s,box-shadow .3s}
+.js .rv.in{opacity:1;transform:none}
+.js .card.rv.in:hover{transform:translateY(-6px)}
+/* Proceso */
+.sub{font:700 .8rem var(--mono);letter-spacing:.1em;color:var(--mu);text-transform:uppercase;margin:0 0 1.4rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:4rem}
+.step{padding:1.7rem;border-radius:18px;background:var(--bg2);border:1px solid var(--bd);transition:border-color .3s}
+.step:hover{border-color:rgba(0,229,255,.4)}
+.num{font:700 2.2rem var(--mono);color:var(--c1);opacity:.9;margin-bottom:.6rem;line-height:1}
+.step p,.pil p{color:var(--mu);font-size:.95rem;margin-top:.5rem}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pil{padding:1.4rem;border-radius:16px;background:rgba(120,190,255,.07);border:1px solid var(--bd);transition:border-color .3s}
+.pil:hover{border-color:rgba(0,229,255,.4)}
+.ico{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:var(--c1);background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.25);margin-bottom:1rem;font-size:1.3rem}
+.pil h3{font-size:1rem}
+/* Contacto */
+.contact{max-width:760px;margin-inline:auto;padding:clamp(1.6rem,5vw,3rem);border-radius:26px;text-align:center;background:linear-gradient(145deg,#1d2f50,#111d36);border:1px solid rgba(0,229,255,.45);box-shadow:0 0 0 1px rgba(0,229,255,.05),0 0 60px rgba(0,229,255,.12),0 30px 80px rgba(0,0,0,.6)}
+.contact>p{color:var(--mu);margin:.8rem auto 1.8rem;max-width:520px}
+.who{font:500 .85rem var(--mono);color:var(--c1);margin-bottom:1.6rem}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem 1.2rem;text-align:left;padding:1.1rem 1.2rem;margin-top:.9rem;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--bd)}
+.row small{display:block;color:var(--mu);font-size:.78rem}
+.row strong{font-size:1.15rem;font-weight:700;word-break:break-all}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem}
+/* Toast */
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:99;padding:.7rem 1.3rem;border-radius:999px;background:var(--c1);color:#03141a;font-weight:700;font-size:.9rem;box-shadow:0 0 30px var(--glow);transition:opacity .3s,transform .3s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+/* Footer */
+footer{border-top:1px solid var(--bd);padding:2.2rem 0;background:#080f1c}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;color:var(--mu);font-size:.85rem}
+.foot a.up{display:inline-flex;align-items:center;gap:.4rem;transition:color .25s}.foot a.up:hover{color:var(--c1)}
+/* Responsive */
+@media(max-width:1100px){.grid2{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:980px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){
+ #burger{display:flex}
+ .links{position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:.6rem 4% 1.2rem;background:rgba(11,18,32,.97);border-bottom:1px solid var(--bd);max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .3s,max-height .35s,visibility .3s;padding-block:0}
+ #nav.open .links{max-height:380px;opacity:1;visibility:visible;padding-block:.6rem 1.2rem}
+ .links a:not(.btn){padding:.85rem .3rem;border-bottom:1px solid var(--bd)}
+ .links .btn{margin-top:1rem}
+ .grid3{grid-template-columns:1fr}
+}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}section.s{padding:76px 0}.cta .btn{width:100%}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}.row{flex-direction:column;align-items:stretch}.acts .btn{flex:1}.foot{justify-content:center;text-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.7-4.9A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1.2-1.1-1.8-1-.8.6a3.5 3.5 0 0 1-1.6-1.6l.6-.8-1-1.8z"/></symbol>
+ <symbol id="i-mob" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+</svg>
+
+<header id="nav">
+ <div class="wrap bar">
+  <a href="#inicio" class="logo" aria-label="Kodetum, ir al inicio"><b>&lt;</b>Kodetum<b> /&gt;</b></a>
+  <nav class="links" id="menu" aria-label="Principal">
+   <a href="#inicio">Inicio</a>
+   <a href="#proyectos">Proyectos</a>
+   <a href="#proceso">Cómo trabajo</a>
+   <a href="#contacto" class="btn btn-p sm">Contactar</a>
+  </nav>
+  <button id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+ </div>
+</header>
+
+<main>
+ <section class="hero" id="inicio">
+  <div class="hero-img" role="presentation"></div>
+  <div class="hero-grid" role="presentation"></div>
+  <div class="wrap">
+   <div class="glass">
+    <span class="tag">DESARROLLO WEB A MEDIDA · IVÁN BALLESTEROS</span>
+    <h1>Webs rápidas, modernas y diseñadas para <em>hacer crecer tu negocio.</em></h1>
+    <p>Bajo <strong style="color:#fff">Kodetum</strong>, Iván Ballesteros diseña y desarrolla páginas web a medida enfocadas en resultados reales: velocidad, estética cuidada, adaptación total a móviles y facilidad para que los clientes encuentren tu negocio y contacten o reserven sin complicaciones.</p>
+    <div class="cta">
+     <a href="#contacto" class="btn btn-p">Contactar ahora</a>
+     <a href="#proyectos" class="btn btn-s">Ver proyectos</a>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="s" id="proyectos">
+  <div class="wrap wide">
+   <div class="head rv">
+    <h2>Proyectos realizados</h2>
+    <p>Webs reales, diseñadas y publicadas para negocios de verdad. Ábrelas y compruébalo tú mismo.</p>
+   </div>
+   <div class="grid2">
+    <article class="card rv">
+     <div class="top"><h3>Gotham Lounge</h3><span class="sec">Ocio Nocturno &amp; Coctelería</span></div>
+     <div class="shot"><img src="images/webGotham.jpg" onerror="this.onerror=null;this.src='images/webGotham.png'" alt="Captura de la web de Gotham Lounge" loading="lazy"></div>
+     <a class="btn btn-p" href="https://web-pub-gotham.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar web <svg class="ic"><use href="#i-ext"/></svg></a>
+    </article>
+    <article class="card rv">
+     <div class="top"><h3>Barbería Desde Cero</h3><span class="sec">Barbería &amp; Estética</span></div>
+     <div class="shot"><img src="images/webDesdeCero.jpg" onerror="this.onerror=null;this.src='images/webDesdeCero.png'" alt="Captura de la web de Barbería Desde Cero" loading="lazy"></div>
+     <a class="btn btn-p" href="https://web-barberia-desde-cero.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar web <svg class="ic"><use href="#i-ext"/></svg></a>
+    </article>
+    <article class="card rv">
+     <div class="top"><h3>Restaurante Tikal</h3><span class="sec">Hostelería &amp; Restauración</span></div>
+     <div class="shot"><img src="images/webTikal.jpg" onerror="this.onerror=null;this.src='images/webTikal.png'" alt="Captura de la web de Restaurante Tikal" loading="lazy"></div>
+     <a class="btn btn-p" href="https://web-restaurante-tikal.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar web <svg class="ic"><use href="#i-ext"/></svg></a>
+    </article>
+    <article class="card rv">
+     <div class="top"><h3>Fade Culture Barber Studio</h3><span class="sec">Barbería &amp; Reservas Online</span></div>
+     <div class="shot"><img src="images/webFadeCulture.jpg" onerror="this.onerror=null;this.src='images/webFadeCulture.png'" alt="Captura de la web de Fade Culture Barber Studio" loading="lazy"></div>
+     <a class="btn btn-p" href="https://web-fade-culture-barberia.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar web <svg class="ic"><use href="#i-ext"/></svg></a>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section class="s alt" id="proceso">
+  <div class="wrap">
+   <div class="head rv">
+    <h2>Cómo trabajo y qué priorizo</h2>
+    <p>Un proceso claro, sin sorpresas, y una web pensada para que tus clientes den el paso.</p>
+   </div>
+   <h3 class="sub rv">Proceso en 3 pasos</h3>
+   <div class="grid3">
+    <div class="step rv"><div class="num">01</div><h3>Idea y enfoque</h3><p>Analizo tu negocio y qué necesita ver tu cliente nada más entrar para confiar y dar el paso.</p></div>
+    <div class="step rv"><div class="num">02</div><h3>Diseño y desarrollo a medida</h3><p>Construyo una web limpia, rápida y con identidad propia, enseñándote avances reales antes de publicar.</p></div>
+    <div class="step rv"><div class="num">03</div><h3>Publicación y entrega</h3><p>Dejo la web online, optimizada para Google y lista para funcionar perfecta en cualquier teléfono móvil.</p></div>
+   </div>
+   <h3 class="sub rv">Lo que marca la diferencia</h3>
+   <div class="grid4">
+    <div class="pil rv"><div class="ico"><svg class="ic"><use href="#i-mob"/></svg></div><h3>Diseño Mobile-First</h3><p>Más del 80% de las visitas llegan desde el móvil; cada botón, texto e imagen se adapta a la perfección.</p></div>
+    <div class="pil rv"><div class="ico"><svg class="ic"><use href="#i-bolt"/></svg></div><h3>Velocidad y código limpio</h3><p>Sin plantillas pesadas ni tiempos de espera eternos que hagan que el cliente cierre la página.</p></div>
+    <div class="pil rv"><div class="ico"><svg class="ic"><use href="#i-target"/></svg></div><h3>Orientada a la acción</h3><p>Estructura pensada para que el usuario reserve cita, vea tu carta o te escriba con un solo toque.</p></div>
+    <div class="pil rv"><div class="ico"><svg class="ic"><use href="#i-chat"/></svg></div><h3>Trato directo sin intermediarios</h3><p>Hablas directamente con quien diseña y programa tu web, de principio a fin.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="s" id="contacto">
+  <div class="wrap">
+   <div class="contact rv">
+    <h2>¿Hablamos de tu próxima web?</h2>
+    <p>Contáctame directamente por teléfono, WhatsApp o correo y cuéntame tu idea sin compromiso.</p>
+    <div class="who">Kodetum — Iván Ballesteros</div>
+    <div class="row">
+     <div><small>Teléfono</small><strong>601 094 904</strong></div>
+     <div class="acts">
+      <a class="btn btn-p sm" href="tel:+34601094904"><svg class="ic"><use href="#i-phone"/></svg>Llamar</a>
+      <a class="btn btn-s sm" href="https://wa.me/34601094904" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a>
+      <button class="btn btn-s sm" type="button" data-copy="601094904" aria-label="Copiar teléfono"><svg class="ic"><use href="#i-copy"/></svg>Copiar</button>
+     </div>
+    </div>
+    <div class="row">
+     <div><small>Correo Gmail</small><strong>kodetum@gmail.com</strong></div>
+     <div class="acts">
+      <a class="btn btn-p sm" href="mailto:kodetum@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>Escribir</a>
+      <button class="btn btn-s sm" type="button" data-copy="kodetum@gmail.com" aria-label="Copiar correo"><svg class="ic"><use href="#i-copy"/></svg>Copiar</button>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap foot">
+  <a href="#inicio" class="logo" aria-label="Kodetum"><b>&lt;</b>Kodetum<b> /&gt;</b></a>
+  <span>© 2026 Kodetum · Iván Ballesteros. Todos los derechos reservados.</span>
+  <a href="#inicio" class="up">Volver arriba <svg class="ic"><use href="#i-up"/></svg></a>
+ </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite">Copiado</div>
+
+<script>
+(function(){
+ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+ const nav=$('#nav'),burger=$('#burger');
+ const setMenu=o=>{nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')};
+ burger.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+ $$('.links a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+ const onScroll=()=>nav.classList.toggle('sc',scrollY>10);
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+ // Scroll reveal
+ const els=$$('.rv');
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+   if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+  }),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach((el,i)=>{el.style.transitionDelay=(i%2)*.08+'s';io.observe(el)});
+ }else els.forEach(el=>el.classList.add('in'));
+
+ // Copiar al portapapeles + aviso
+ const toast=$('#toast');let tm;
+ $$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  const v=b.dataset.copy;
+  try{await navigator.clipboard.writeText(v)}
+  catch(_){const t=document.createElement('textarea');t.value=v;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();try{document.execCommand('copy')}catch(__){}t.remove()}
+  toast.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>toast.classList.remove('show'),1800);
+ }));
+})();
+</script>
+</body>
+</html>
